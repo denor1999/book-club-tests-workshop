@@ -5,11 +5,13 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import pages.LoginPage;
 import pages.MainPage;
+import pages.RegistrationPage;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static tests.TestData.baseUrl;
 
 public class TestBase{
+    RegistrationPage register = new RegistrationPage();
     LoginPage login = new LoginPage();
     MainPage mainPage = new MainPage();
 

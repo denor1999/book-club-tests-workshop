@@ -6,5 +6,6 @@ public class TestData {
             password = "user-pass",
             wrongPassword = "wrong-password",
             wrongCredentialsErrorMessage = "Ты не пройдешь!",
+            shortUserNameErrorMessage = "Ошибка при регистрации",
             profileLabelText = "Профиль";
 }

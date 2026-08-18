@@ -8,9 +8,10 @@ public class LoginTests extends TestBase{
 
     @Test
     void successfulAuthorization() {
-        login.openPage();
+        String user = "autotest_user_" + System.currentTimeMillis();
 
-        login.login(userName, password);
+        login.openPage()
+             .login(userName, password);
 
         mainPage.checkMainPageIsOpened();
         mainPage.header.checkProfileLinkText(profileLabelText);

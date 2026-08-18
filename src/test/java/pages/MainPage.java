@@ -20,7 +20,7 @@ public class MainPage extends BasePage{
     }
 
     public void checkMainPageIsOpened() {
-        webdriver().shouldHave(url(baseUrl));
+        webdriver().shouldHave(url(baseUrl + "/"));
         clubsPageContainer.shouldBe(visible);
     }
 

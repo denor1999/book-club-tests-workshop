@@ -10,15 +10,17 @@ import static com.codeborne.selenide.Selenide.open;
 public class LoginPage extends BasePage{
     private String pageUrl = "/signin";
     private SelenideElement
-            loginForm = $("[data-testid=login-form]"),
+            loginForm = $("[data-testid=registration-form]"),
             userNameInput = $("[data-testid=username-input]"),
-            userPasswordInput = $("[data-testid=password-input]"),
+            passwordInput = $("[data-testid=password-input]"),
             submitButton = $("[data-testid=submit-button]"),
             errorMessage = $("[data-testid=error-message]");
 
-    public void openPage() {
+    public LoginPage openPage() {
         open(pageUrl);
         checkLoginPageIsOpened();
+
+        return this;
     }
 
     public  void checkLoginPageIsOpened() {
@@ -31,7 +33,7 @@ public class LoginPage extends BasePage{
     }
 
     public LoginPage typeUserPassword(String userPassword) {
-        userPasswordInput.setValue(userPassword);
+        passwordInput.setValue(userPassword);
         return this;
     }
 

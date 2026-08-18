@@ -2,28 +2,27 @@ package tests;
 
 import org.junit.jupiter.api.Test;
 
+import static tests.TestData.*;
+
 public class LoginTests extends TestBase{
 
     @Test
     void successfulAuthorization() {
         login.openPage();
 
-        login.typeUserName("user-workshop")
-                .typeUserPassword("user-pass")
-                .submitForm();
+        login.login(userName, password);
 
-        mainPage.checkPageIsOpened();
-        mainPage.header.checkProfileLinkText("Профиль");
+        mainPage.checkMainPageIsOpened();
+        mainPage.header.checkProfileLinkText(profileLabelText);
     }
 
     @Test
     void wrongCredentialsAuthorization() {
         login.openPage();
 
-        login.typeUserName("user-workshop")
-                .typeUserPassword("wrong-password")
-                .submitForm();
+        login.login(userName, wrongPassword);
 
-        login.checkErrorMessage("Ты не пройдешь!");
+        login.checkErrorMessage(wrongCredentialsErrorMessage);
     }
+
 }

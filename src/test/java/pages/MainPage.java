@@ -12,12 +12,14 @@ public class MainPage extends BasePage{
     private String pageUrl = "";
     private SelenideElement clubsPageContainer = $("[class=clubs-page]");
 
-    public void openPage() {
+    public MainPage openPage() {
         open(pageUrl);
-        checkPageIsOpened();
+        checkMainPageIsOpened();
+
+        return this;
     }
 
-    public void checkPageIsOpened() {
+    public void checkMainPageIsOpened() {
         webdriver().shouldHave(url(baseUrl));
         clubsPageContainer.shouldBe(visible);
     }

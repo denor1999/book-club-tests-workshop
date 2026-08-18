@@ -2,9 +2,10 @@ package pages;
 
 import com.codeborne.selenide.SelenideElement;
 
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.WebDriverConditions.urlContaining;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
 
 public class LoginPage extends BasePage{
     private String pageUrl = "/signin";
@@ -17,16 +18,11 @@ public class LoginPage extends BasePage{
 
     public void openPage() {
         open(pageUrl);
-        checkPageIsOpened();
+        checkLoginPageIsOpened();
     }
 
-    public  void checkPageIsOpened() {
+    public  void checkLoginPageIsOpened() {
         loginForm.shouldBe(visible);
-    }
-
-    public void checkPageIsDisappeared() {
-        webdriver().shouldNotHave(urlContaining(pageUrl));
-        loginForm.should(disappear);
     }
 
     public LoginPage typeUserName(String userName) {
@@ -41,6 +37,14 @@ public class LoginPage extends BasePage{
 
     public void submitForm() {
         submitButton.click();
+    }
+
+    public MainPage login(String userName, String password) {
+        typeUserName(userName);
+        typeUserPassword(password);
+        submitForm();
+
+        return new MainPage();
     }
 
     public void checkErrorMessage(String message) {
